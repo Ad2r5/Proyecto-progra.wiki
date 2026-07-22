@@ -1,10 +1,6 @@
-# Bienvenido
-
-Aqui te contamos como armamos nuestro cluster de Spark con dos computadoras conectadas por internet usando Tailscale.
-
 ## Que hicimos
 
-Tomamos la guia de Spark distribuido con Multipass y Zeppelin, y la llevamos al siguiente nivel: conectamos una segunda computadora que esta en otra red para que tambien ayude a procesar datos.
+Tomamos la guia de Spark distribuido con Multipass y Zeppelin y conectamos una segunda computadora que esta en otra red para que tambien ayude a procesar datos.
 
 Las dos maquinas que usamos:
 
