@@ -52,8 +52,3 @@ Lo elegimos porque:
 
 Para que las dos maquinas se vean, ambas inician sesion en Tailscale con la misma cuenta.
 
-## Por donde empezar
-
-1. Si quieres replicar el master, ve a [Maquina Padre](./Maquina-Padre)
-2. Si quieres conectar un worker, ve a [Maquina Hijo](./Maquina-Hijo)
-3. Si quieres entender como se reparten los jobs, ve a [Conexion de Workers](./Conexion-de-Workers)
