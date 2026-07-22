@@ -1,92 +1,59 @@
-# Bienvenido a la wiki del Cluster Spark Distribuido
+# Bienvenido
 
-> Guia paso a paso para conectar dos maquinas fisicas (una con Spark Master + Zeppelin en una VM, otra con un Spark Worker) mediante una red mesh cifrada con Tailscale.
+Aqui te contamos como armamos nuestro cluster de Spark con dos computadoras conectadas por internet usando Tailscale.
 
-## Que encontraras aqui
+## Que hicimos
 
-Esta wiki documenta el laboratorio completo: desde la instalacion de las herramientas hasta la ejecucion de un job distribuido en las dos maquinas.
+Tomamos la guia de Spark distribuido con Multipass y Zeppelin, y la llevamos al siguiente nivel: conectamos una segunda computadora que esta en otra red para que tambien ayude a procesar datos.
 
-| Pagina | Que cubre |
-|--------|-----------|
-| [Maquina Padre](./Maquina-Padre) | Toda la configuracion de la VM con Spark Master, Worker y Zeppelin |
-| [Maquina Hijo](./Maquina-Hijo) | Configuracion de la segunda PC con Spark Worker en Windows |
-| [Conexion de Workers](./Conexion-de-Workers) | Como se unen los workers al master y como se distribuye el trabajo |
-| [Problemas y Soluciones](./Problemas-y-Soluciones) | Todos los errores que aparecieron y como se resolvieron |
-| [Verificacion y Pruebas](./Verificacion-y-Pruebas) | Comandos y paginas web para confirmar que todo funciona |
+Las dos maquinas que usamos:
 
-## Arquitectura del cluster
+- **La padre**: una Windows con Multipass, que tiene dentro la VM Ubuntu con el Master, un Worker local y Zeppelin
+- **La hijo**: otra Windows 11 que se conecta como Worker
 
-```
-┌─────────────────────────────┐     ┌─────────────────────────────┐
-│       MAQUINA PADRE         │     │       MAQUINA HIJO          │
-│                             │     │                             │
-│  ┌───────────────────────┐  │     │  ┌───────────────────────┐  │
-│  │  spark-lab (VM Ubuntu) │  │     │  │  Windows 11           │  │
-│  │                       │  │     │  │                       │  │
-│  │  Spark Master 3.5.5   │◄─┼─────┼──┤  Spark Worker 3.5.5   │  │
-│  │  spark://:7077        │  │     │  │  C:\tools\spark       │  │
-│  │                       │  │     │  │                       │  │
-│  │  Zeppelin 0.12.1      │  │     │  │  Java 17 (Temurin)    │  │
-│  │  http://:8080         │  │     │  │                       │  │
-│  └───────────────────────┘  │     │  │  winutils.exe         │  │
-│                             │     │  │  C:\hadoop\bin        │  │
-│  IP Tailscale:              │     │  └───────────────────────┘  │
-│  100.107.170.94             │     │                             │
-│                             │     │  IP Tailscale:              │
-│  IP Local (VM NAT):         │     │  100.82.62.36               │
-│  192.168.1.x                │     │                             │
-└─────────────────────────────┘     └─────────────────────────────┘
-         │                                    │
-         └──────────── Tailscale ─────────────┘
-                (Red mesh cifrada WireGuard)
-```
+Para que se vieran entre si sin abrir puertos en el router, usamos **Tailscale**, que crea como una red privada virtual cifrada.
 
-![Imagen: Diagrama de arquitectura del cluster](../images/arquitectura-cluster.png)
+## Las paginas de esta wiki
 
-## Que hace este cluster
+| Pagina | De que trata |
+|--------|--------------|
+| [Maquina Padre](./Maquina-Padre) | Como dejamos lista la VM con todo |
+| [Maquina Hijo](./Maquina-Hijo) | Como conectamos la segunda PC |
+| [Conexion de Workers](./Conexion-de-Workers) | Como Spark reparte el trabajo entre las dos |
 
-Cuando ejecutas un job en Zeppelin (o con `spark-submit`), el Master de Spark reparte las tareas entre los workers conectados. En este laboratorio tenemos **2 workers**:
+## Stack que usamos
 
-- **Worker 1**: corre dentro de la VM `spark-lab` (en la maquina padre)
-- **Worker 2**: corre en la maquina hijo (en otra ubicacion geografica)
+| Herramienta | Version | Para que |
+|-------------|---------|----------|
+| Apache Spark | 3.5.5 | Procesar los datos |
+| Apache Zeppelin | 0.12.1 | Escribir notebooks |
+| Java | 17 | Lo que necesita Spark |
+| Tailscale | 1.98.9 | Unir las dos maquinas |
+| Multipass | - | Correr Ubuntu en Windows |
+| winutils.exe | hadoop-3.0.0 | Spark en Windows |
 
-Ambos se ven entre si gracias a Tailscale, que crea una red privada virtual cifrada sin necesidad de abrir puertos en el router.
+## Donde ver el cluster
 
-## Stack tecnologico
+| Servicio | URL |
+|----------|-----|
+| Spark Master | http://100.107.170.94:8081 |
+| Zeppelin | http://100.107.170.94:8080 |
+| Spark App | http://100.107.170.94:4040 |
 
-| Componente | Version | Rol |
-|------------|---------|-----|
-| Apache Spark | 3.5.5 | Motor de procesamiento distribuido |
-| Apache Zeppelin | 0.12.1 | Notebooks interactivos |
-| Java (OpenJDK / Temurin) | 17 | Runtime de Java para Spark |
-| Tailscale | 1.98.9 | Red mesh cifrada (WireGuard) |
-| Multipass | - | VM Ubuntu en la maquina padre |
-| winutils.exe | hadoop-3.0.0 | Utilidades nativas para Spark en Windows |
+## Por que Tailscale
 
-## URLs del cluster (una vez levantado)
+Lo elegimos porque:
 
-| Servicio | URL | Para que sirve |
-|----------|-----|----------------|
-| Spark Master UI | http://100.107.170.94:8081 | Ver workers conectados y recursos |
-| Zeppelin | http://100.107.170.94:8080 | Crear y ejecutar notebooks |
-| Spark App UI | http://100.107.170.94:4040 | Ver el detalle de un job en ejecucion |
+- Es gratis para uso personal
+- No hay que abrir puertos en el router
+- Funciona aunque las maquinas esten en redes distintas
+- El cifrado es seguro (usa WireGuard)
+- Asigna IPs automaticas de la red `100.x.x.x`
 
-> Las IPs `100.x.x.x` son asignadas por Tailscale y pueden variar entre reinicios. Consulta la pagina de la maquina padre para ver como obtener la IP actual.
+Para que las dos maquinas se vean, ambas inician sesion en Tailscale con la misma cuenta.
 
-## Por que Tailscale y no una VPN tradicional
+## Por donde empezar
 
-- Es **gratis** para uso personal (hasta 100 dispositivos)
-- **No requiere** abrir puertos en el router ni configurar NAT
-- Funciona aunque las maquinas esten en **redes diferentes**
-- Cifrado **WireGuard** de extremo a extremo
-- Asignacion automatica de IPs de la red `100.x.x.x`
-
-## Aviso importante sobre la cuenta de Tailscale
-
-Para que las dos maquinas se vean, ambas deben iniciar sesion en Tailscale con la **misma cuenta** (o con cuentas que compartan una red). En esta guia usaremos el placeholder `<CUENTA_TAILSCALE_COMPARTIDA>` para no exponer credenciales reales.
-
-## Empezar
-
-1. Si vas a configurar el master, ve a [Maquina Padre](./Maquina-Padre)
-2. Si vas a configurar el worker, ve a [Maquina Hijo](./Maquina-Hijo)
-3. Si ya esta todo levantado y quieres validar, ve a [Verificacion y Pruebas](./Verificacion-y-Pruebas)
+1. Si quieres replicar el master, ve a [Maquina Padre](./Maquina-Padre)
+2. Si quieres conectar un worker, ve a [Maquina Hijo](./Maquina-Hijo)
+3. Si quieres entender como se reparten los jobs, ve a [Conexion de Workers](./Conexion-de-Workers)

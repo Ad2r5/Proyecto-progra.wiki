@@ -1,25 +1,18 @@
 # Cluster Spark Distribuido
 
-Documentacion del laboratorio de Apache Spark en modo distribuido con Tailscale y Multipass.
+Nuestro laboratorio de Spark con dos maquinas conectadas por Tailscale.
 
-## Indice
+## Paginas
 
-### Inicio
-- [Home](Home)
-- [Conexion de Workers](Conexion-de-Workers)
-- [Verificacion y Pruebas](Verificacion-y-Pruebas)
-
-### Configuracion
-- [Maquina Padre](Maquina-Padre) - Master + Worker + Zeppelin en VM
-- [Maquina Hijo](Maquina-Hijo) - Worker en Windows 11
-
-### Soluciones
-- [Problemas y Soluciones](Problemas-y-Soluciones)
+- [Home](Home) - Portada
+- [Maquina Padre](Maquina-Padre) - Master + Worker + Zeppelin
+- [Maquina Hijo](Maquina-Hijo) - Worker en Windows
+- [Conexion de Workers](Conexion-de-Workers) - Como se reparte el trabajo
 
 ## URLs del cluster
 
 | Servicio | URL |
 |----------|-----|
-| Spark Master UI | http://100.107.170.94:8081 |
+| Spark Master | http://100.107.170.94:8081 |
 | Zeppelin | http://100.107.170.94:8080 |
-| Spark App UI | http://100.107.170.94:4040 |
+| Spark App | http://100.107.170.94:4040 |
