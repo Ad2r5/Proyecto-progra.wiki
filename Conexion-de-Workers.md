@@ -1,13 +1,12 @@
 # Conexion de Workers
 
-Ya con las dos maquinas conectadas, Spark las usa para repartir el trabajo. Aqui te explico como pasa eso.
-
+Ya con las dos maquinas conectadas, Spark las usa para repartir el trabajo. 
 ## Como fluye un job
 
 Cuando ejecuto algo en Zeppelin, esto es lo que pasa:
 
 ```
-  Yo escribo el codigo
+  Se escribe el codigo
         |
         v
   ┌──────────┐
@@ -39,7 +38,7 @@ Cuando ejecuto algo en Zeppelin, esto es lo que pasa:
 
 ## Como se reparten los datos
 
-Por ejemplo, si corro esto:
+Por ejemplo, si se corre esto:
 
 ```scala
 %spark
@@ -50,12 +49,6 @@ spark.range(0, 10000000, 1, 8).count()
 2. El Master reparte las 8 particiones entre los 2 workers
 3. Cada worker corre 4 tareas en paralelo
 4. Los resultados se combinan en el Driver
-
-## Ver los 2 workers
-
-Abro `http://100.107.170.94:8081` en el navegador. En la seccion **Workers** deben aparecer 2 filas, una por cada maquina.
-
-![Imagen: Spark Master UI con los 2 workers conectados](../images/09-spark-ui-2-workers.png)
 
 ## Puertos que usa Spark
 
