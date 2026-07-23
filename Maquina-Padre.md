@@ -20,7 +20,7 @@ Start-Process "C:\Program Files\Tailscale\tailscale.exe" -ArgumentList "up"
 
 Se abre el navegador y me logueo con la cuenta compartida.
 
-![Imagen: Tailscale instalado y autenticado en Windows](../images/01-tailscale-windows.png)
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/c1688d44-3501-4167-bf6b-cd69e19f1bc3" />
 
 ## Paso 2: Instalar Tailscale dentro de la VM
 
@@ -43,10 +43,6 @@ Y la autentico:
 sudo tailscale up
 ```
 
-Me aparece un enlace, lo abro en el navegador y me logueo con la misma cuenta.
-
-![Imagen: Tailscale autenticado dentro de la VM](../images/02-tailscale-vm.png)
-
 Para ver la IP que Tailscale le asigno a la VM:
 
 ```bash
@@ -54,8 +50,6 @@ tailscale ip -4
 ```
 
 En mi caso me dio: `100.107.170.94`. Esa IP es la que le di a la otra maquina.
-
-![Imagen: IP Tailscale de la VM](../images/03-vm-tailscale-ip.png)
 
 ## Paso 3: Arrancar Spark Master
 
@@ -78,8 +72,6 @@ jps
 ```
 
 Debe mostrar `Master`, `Worker` y `ZeppelinServer`.
-
-![Imagen: jps mostrando los procesos de Spark](../images/04-jps-spark.png)
 
 ## Paso 4: Dejar las variables permanentes
 
@@ -111,8 +103,6 @@ En PowerShell del anfitrion:
 Debe mostrar 3 dispositivos: la VM, mi Windows y la maquina hijo.
 
 Abro el navegador en `http://100.107.170.94:8081` y veo el Master con 1 worker (el de la VM). Cuando conecte la otra maquina, apareceran 2.
-
-![Imagen: Spark Master UI con 1 worker](../images/05-spark-ui-1-worker.png)
 
 ## URLs utiles
 
