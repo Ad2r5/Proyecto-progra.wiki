@@ -20,7 +20,7 @@ Start-Process "C:\Program Files\Tailscale\tailscale.exe" -ArgumentList "up"
 
 Se abre el navegador y me logueo con la cuenta compartida.
 
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/c1688d44-3501-4167-bf6b-cd69e19f1bc3" />
+<img width="1920" height="600" alt="image" src="https://github.com/user-attachments/assets/c1688d44-3501-4167-bf6b-cd69e19f1bc3" />
 
 ## Paso 2: Instalar Tailscale dentro de la VM
 
@@ -72,6 +72,8 @@ jps
 ```
 
 Debe mostrar `Master`, `Worker` y `ZeppelinServer`.
+
+<img width="1920" height="600" alt="image" src="https://github.com/user-attachments/assets/80af140e-228d-4445-baec-f1fc2c0fc679" />
 
 ## Paso 4: Dejar las variables permanentes
 
