@@ -2,14 +2,6 @@
 
 Aqui te cuento como deje lista mi maquina, que es la que hace de master. Dentro de una VM con Ubuntu tengo Spark Master, un Worker local y Zeppelin.
 
-## Que necesitas tener antes
-
-- Multipass instalado en Windows
-- Una VM llamada `spark-lab` con Ubuntu 24.04 (4 CPU, 8 GB RAM, 40 GB)
-- Java 17, Spark 3.5.5 y Zeppelin 0.12.1 instalados en la VM
-
-> Si aun no tienes la VM, revisa la guia `apache_spark_distribuido_multipass_zeppelin.md` (seccion 17).
-
 ## Paso 1: Instalar Tailscale en Windows
 
 Tailscale es lo que me permite ver la otra maquina aunque este en otra red.
